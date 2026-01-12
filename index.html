@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tahir Mahmood - System Architecture Portfolio</title>
+    <meta name="description"
+        content="System Architecture Portfolio showcasing distributed systems, AI platforms, and enterprise-grade solutions">
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- GSAP for animations (optional) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js"></script>
+</head>
+
+<body class="bg-primary text-gray-100">
+
+    <!-- Main Container -->
+    <div class="main-container">
+
+        <!-- Left Panel: System Map (Diagram) - Smaller -->
+        <div class="map-panel">
+            <div class="panel-header">
+                <h1 class="text-2xl font-semibold">System Architecture Map</h1>
+                <p class="text-sm text-gray-400 mt-1">Interactive Overview of Deployed Systems</p>
+            </div>
+
+            <!-- Filters -->
+            <div class="filters-container">
+                <div class="filter-group">
+                    <label class="filter-label">Domain</label>
+                    <div class="filter-buttons" id="domainFilters">
+                        <button class="filter-btn active" data-filter="all" data-type="domain">All</button>
+                        <button class="filter-btn" data-filter="healthcare" data-type="domain">Healthcare</button>
+                        <button class="filter-btn" data-filter="govt" data-type="domain">Government</button>
+                        <button class="filter-btn" data-filter="finance" data-type="domain">Finance</button>
+                        <button class="filter-btn" data-filter="research" data-type="domain">Research</button>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <label class="filter-label">Constraint</label>
+                    <div class="filter-buttons" id="constraintFilters">
+                        <button class="filter-btn active" data-filter="all" data-type="constraint">All</button>
+                        <button class="filter-btn" data-filter="low-latency" data-type="constraint">Low Latency</button>
+                        <button class="filter-btn" data-filter="high-risk" data-type="constraint">High Risk</button>
+                        <button class="filter-btn" data-filter="regulatory" data-type="constraint">Regulatory</button>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <label class="filter-label">Role</label>
+                    <div class="filter-buttons" id="roleFilters">
+                        <button class="filter-btn active" data-filter="all" data-type="role">All</button>
+                        <button class="filter-btn" data-filter="ai" data-type="role">AI</button>
+                        <button class="filter-btn" data-filter="backend" data-type="role">Backend</button>
+                        <button class="filter-btn" data-filter="data" data-type="role">Data</button>
+                        <button class="filter-btn" data-filter="systems" data-type="role">Systems</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SVG System Map -->
+            <div class="map-canvas">
+                <svg id="systemMap" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid meet">
+                    <defs>
+                        <!-- Grid Pattern -->
+                        <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(100,100,150,0.15)" stroke-width="1" />
+                        </pattern>
+
+                        <!-- Glow Filter -->
+                        <filter id="glow">
+                            <feGaussianBlur stdDeviation="3" result="coloredBlur" />
+                            <feMerge>
+                                <feMergeNode in="coloredBlur" />
+                                <feMergeNode in="SourceGraphic" />
+                            </feMerge>
+                        </filter>
+                    </defs>
+
+                    <!-- Grid Background -->
+                    <rect width="100%" height="100%" fill="url(#grid)" />
+
+                    <!-- Edges will be rendered here by JavaScript -->
+                    <g id="edges"></g>
+
+                    <!-- Nodes will be rendered here by JavaScript -->
+                    <g id="nodes"></g>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Right Panel: Context & Metrics -->
+        <div class="context-panel">
+
+            <!-- System Owner -->
+            <section class="panel-section">
+                <div class="system-owner">
+                    <img src="assets/profile.jpg" alt="Tahir Mahmood" class="owner-photo">
+                    <div class="owner-info">
+                        <p class="text-xs text-gray-400 uppercase tracking-wider">System Owner</p>
+                        <h2 class="text-xl font-semibold mt-1">Tahir Mahmood</h2>
+                        <p class="text-sm text-gray-400 mt-1">Systems Architect & Engineer</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Global Metrics -->
+            <section class="panel-section">
+                <h3 class="section-title">Global Metrics</h3>
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-value">5</div>
+                        <div class="metric-label">Systems Shipped</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">99.7%</div>
+                        <div class="metric-label">Aggregate Uptime</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">2.3M+</div>
+                        <div class="metric-label">Records Processed</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">8</div>
+                        <div class="metric-label">Models Deployed</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">47</div>
+                        <div class="metric-label">Risk Incidents Prevented</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Engineering Philosophy -->
+            <section class="panel-section">
+                <h3 class="section-title">Engineering Philosophy</h3>
+                <blockquote class="philosophy-quote">
+                    "If a system cannot be explained to operations, it will fail in production."
+                </blockquote>
+            </section>
+
+            <!-- Career Evolution -->
+            <section class="panel-section">
+                <h3 class="section-title">Career Evolution</h3>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-version">v1.0</div>
+                        <div class="timeline-content">
+                            <div class="timeline-title">Signal Processing & Research</div>
+                            <div class="timeline-desc">Foundation in computational systems</div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-version">v2.0</div>
+                        <div class="timeline-content">
+                            <div class="timeline-title">Cloud APIs & Backend Systems</div>
+                            <div class="timeline-desc">Scalable distributed architectures</div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-version">v3.0</div>
+                        <div class="timeline-content">
+                            <div class="timeline-title">Enterprise & Government Systems</div>
+                            <div class="timeline-desc">High-stakes production environments</div>
+                        </div>
+                    </div>
+                    <div class="timeline-item active">
+                        <div class="timeline-version">v4.0</div>
+                        <div class="timeline-content">
+                            <div class="timeline-title">AI + Governance + Risk</div>
+                            <div class="timeline-desc">Intelligent, compliant systems</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Failure-Aware Engineering -->
+            <section class="panel-section">
+                <h3 class="section-title">Where Systems Fail</h3>
+                <p class="text-sm text-gray-400 mb-4">Real-world failure modes and preventions</p>
+
+                <div class="failure-cases">
+                    <div class="failure-card">
+                        <div class="failure-title">Data Drift in Healthcare AI</div>
+                        <div class="failure-steps">
+                            <div class="failure-step">
+                                <span class="step-label">Detection:</span>
+                                <span>Accuracy degradation monitoring</span>
+                            </div>
+                            <div class="failure-step">
+                                <span class="step-label">Root Cause:</span>
+                                <span>Training data distribution shift</span>
+                            </div>
+                            <div class="failure-step">
+                                <span class="step-label">Fix:</span>
+                                <span>Adaptive retraining pipeline</span>
+                            </div>
+                            <div class="failure-step">
+                                <span class="step-label">Prevention:</span>
+                                <span>Continuous validation framework</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="failure-card">
+                        <div class="failure-title">Lazy Loading Bug in Fraud Detection</div>
+                        <div class="failure-steps">
+                            <div class="failure-step">
+                                <span class="step-label">Detection:</span>
+                                <span>Latency spike alerts</span>
+                            </div>
+                            <div class="failure-step">
+                                <span class="step-label">Root Cause:</span>
+                                <span>Inefficient database query patterns</span>
+                            </div>
+                            <div class="failure-step">
+                                <span class="step-label">Fix:</span>
+                                <span>Query optimization & caching layer</span>
+                            </div>
+                            <div class="failure-step">
+                                <span class="step-label">Prevention:</span>
+                                <span>Performance regression testing</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="failure-card">
+                        <div class="failure-title">Schema Mismatch in Legacy Migration</div>
+                        <div class="failure-steps">
+                            <div class="failure-step">
+                                <span class="step-label">Detection:</span>
+                                <span>Data validation failures</span>
+                            </div>
+                            <div class="failure-step">
+                                <span class="step-label">Root Cause:</span>
+                                <span>Undocumented schema evolution</span>
+                            </div>
+                            <div class="failure-step">
+                                <span class="step-label">Fix:</span>
+                                <span>Schema versioning & migration tools</span>
+                            </div>
+                            <div class="failure-step">
+                                <span class="step-label">Prevention:</span>
+                                <span>API contract testing</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <!-- System Detail Modal -->
+    <div id="systemModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" id="closeModal">&times;</button>
+
+            <div class="modal-header">
+                <h2 id="modalTitle" class="text-2xl font-semibold"></h2>
+                <div id="modalBadges" class="modal-badges"></div>
+            </div>
+
+            <div class="modal-body">
+                <!-- System Goal -->
+                <section class="modal-section">
+                    <h3 class="modal-section-title">System Goal</h3>
+                    <p id="modalGoal" class="text-gray-300"></p>
+                </section>
+
+                <!-- Architecture Diagram -->
+                <section class="modal-section">
+                    <h3 class="modal-section-title">Architecture Diagram</h3>
+                    <div id="modalArchitecture" class="architecture-diagram">
+                        <!-- SVG architecture will be rendered here -->
+                    </div>
+                </section>
+
+                <!-- Metrics Panel -->
+                <section class="modal-section">
+                    <h3 class="modal-section-title">Key Metrics</h3>
+                    <div id="modalMetrics" class="modal-metrics-grid">
+                        <!-- Metrics will be rendered here -->
+                    </div>
+                </section>
+
+                <!-- Connections -->
+                <section class="modal-section">
+                    <h3 class="modal-section-title">System Connections</h3>
+                    <div id="modalConnections" class="connections-list">
+                        <!-- Connections will be rendered here -->
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edge Detail Modal -->
+    <div id="edgeModal" class="modal">
+        <div class="modal-content modal-small">
+            <button class="modal-close" id="closeEdgeModal">&times;</button>
+
+            <div class="modal-header">
+                <h2 id="edgeModalTitle" class="text-xl font-semibold">Connection Insight</h2>
+            </div>
+
+            <div class="modal-body">
+                <p id="edgeModalContent" class="text-gray-300"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+
+</html>
